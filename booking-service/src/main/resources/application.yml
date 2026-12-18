@@ -1,0 +1,48 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: booking-service
+  task:
+    scheduling:
+      pool:
+        size: 2
+  kafka:
+    bootstrap-servers: localhost:29092,localhost:29192,localhost:29292
+    producer:
+      acks: all                       # wait until all in-sync replicas have the message
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      properties:
+        enable.idempotence: true      # the broker drops duplicates caused by producer retries
+        max.block.ms: 2000
+    consumer:
+      group-id: booking-service
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+
+# two databases: writes go to the primary, most reads go to the streaming replica
+app:
+  datasource:
+    primary:
+      jdbc-url: jdbc:postgresql://localhost:55432/booking_db
+      username: ev
+      password: ev
+      maximum-pool-size: 20
+    replica:
+      jdbc-url: jdbc:postgresql://localhost:55433/booking_db?connectTimeout=2&socketTimeout=3
+      username: ev
+      password: ev
+      maximum-pool-size: 10
+      connection-timeout: 2000
+      read-only: true
+
+booking:
+  # a PENDING booking is cancelled if the payment answer does not arrive in this time
+  pending-timeout-seconds: 60
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html

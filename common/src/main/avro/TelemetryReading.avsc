@@ -1,0 +1,14 @@
+{
+  "type": "record",
+  "name": "TelemetryReading",
+  "namespace": "com.evcharge.common.avro",
+  "doc": "One measurement sent by a charging connector",
+  "fields": [
+    {"name": "stationId",   "type": "string"},
+    {"name": "connectorId", "type": "string"},
+    {"name": "status",      "type": "string", "doc": "AVAILABLE, CHARGING or FAULT"},
+    {"name": "powerKw",     "type": "double"},
+    {"name": "socPercent",  "type": "int",    "doc": "battery level of the car, 0-100"},
+    {"name": "timestamp",   "type": "long",   "doc": "epoch milliseconds (UTC)"}
+  ]
+}

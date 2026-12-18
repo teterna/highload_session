@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: charger-simulator
+  main:
+    web-application-type: none      # no HTTP server, only a Kafka producer
+  kafka:
+    bootstrap-servers: localhost:29092,localhost:29192,localhost:29292
+    producer:
+      acks: all
+      batch-size: 32768
+      compression-type: lz4
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: io.confluent.kafka.serializers.KafkaAvroSerializer
+      properties:
+        schema.registry.url: http://localhost:8081
+        linger.ms: 20               # wait a little to collect bigger batches
+        enable.idempotence: true
+
+simulator:
+  stations: 20            # every station has 4 connectors, so 20 stations = 80 messages per tick
+  interval-ms: 1000       # one reading per connector per tick; for a load test use stations=500 or interval-ms=100

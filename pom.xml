@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.5.7</version>
+        <relativePath/>
+    </parent>
+
+    <groupId>com.evcharge</groupId>
+    <artifactId>ev-charging-platform</artifactId>
+    <version>1.0.0</version>
+    <packaging>pom</packaging>
+    <name>ev-charging-platform</name>
+
+    <properties>
+        <java.version>21</java.version>
+        <avro.version>1.11.4</avro.version>
+        <confluent.version>7.7.1</confluent.version>
+        <springdoc.version>2.8.13</springdoc.version>
+    </properties>
+
+    <modules>
+        <module>common</module>
+        <module>booking-service</module>
+        <module>payment-service</module>
+        <module>notification-service</module>
+        <module>telemetry-service</module>
+        <module>charger-simulator</module>
+    </modules>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <!-- kafka-avro-serializer is not in Maven Central, it lives in the Confluent repository -->
+    <repositories>
+        <repository>
+            <id>confluent</id>
+            <url>https://packages.confluent.io/maven/</url>
+        </repository>
+    </repositories>
+</project>
